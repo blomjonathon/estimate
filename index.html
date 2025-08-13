@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Damage Estimator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Auto Damage Estimator</h1>
+            <p>Select the damaged areas to get an instant repair estimate</p>
+        </header>
+
+        <main class="main-layout">
+            <div class="visual-reference-sidebar">
+                <h2>📸 Visual Guide</h2>
+                <div class="reference-item">
+                    <h3>Fender Location</h3>
+                    <button class="show-example-btn" onclick="toggleImage('fender-image')">See Example of Fender</button>
+                    <img src="images/fender-reference.jpg" alt="Fender location reference" class="reference-image" id="fender-image" style="display: none;">
+                    <p>Front fender covers the wheel well area on both sides</p>
+                </div>
+                <div class="reference-item">
+                    <h3>Quarter Panel Location</h3>
+                    <button class="show-example-btn" onclick="toggleImage('quarter-panel-image')">See Example of Quarter Panel</button>
+                    <img src="images/quarter-panel-reference.jpg" alt="Quarter panel location reference" class="reference-image" id="quarter-panel-image" style="display: none;">
+                    <p>Rear quarter panel is the side body panel behind the rear door</p>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="damage-selection">
+                <h2>Where is the damage located?</h2>
+                <div class="damage-options">
+                    <label class="damage-option">
+                        <input type="checkbox" value="hood" data-price="1500">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">Hood</span>
+                    </label>
+                    
+                    <label class="damage-option">
+                        <input type="checkbox" value="front-bumper" data-price="1200">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">Front Bumper</span>
+                    </label>
+                    
+                    <label class="damage-option">
+                        <input type="checkbox" value="rear-bumper" data-price="1200">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">Rear Bumper</span>
+                    </label>
+                    
+                    <label class="damage-option">
+                        <input type="checkbox" value="left-fender" data-price="1300">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">Left Fender</span>
+                    </label>
+                    
+                    <label class="damage-option">
+                        <input type="checkbox" value="right-fender" data-price="1300">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">Right Fender</span>
+                    </label>
+                    
+                    <label class="damage-option">
+                        <input type="checkbox" value="front-left-door" data-price="2200">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">Front Left Door</span>
+                    </label>
+                    
+                    <label class="damage-option">
+                        <input type="checkbox" value="front-right-door" data-price="2200">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">Front Right Door</span>
+                    </label>
+                    
+                    <label class="damage-option">
+                        <input type="checkbox" value="rear-left-door" data-price="2200">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">Rear Left Door</span>
+                    </label>
+                    
+                    <label class="damage-option">
+                        <input type="checkbox" value="rear-right-door" data-price="2200">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">Rear Right Door</span>
+                    </label>
+                    
+                    <label class="damage-option">
+                        <input type="checkbox" value="left-rear-quarter-panel" data-price="1800">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">Left Rear Quarter Panel</span>
+                    </label>
+                    
+                    <label class="damage-option">
+                        <input type="checkbox" value="right-rear-quarter-panel" data-price="1800">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">Right Rear Quarter Panel</span>
+                    </label>
+                    
+                    <label class="damage-option">
+                        <input type="checkbox" value="lift-gate" data-price="1600">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">Lift Gate</span>
+                    </label>
+                    
+                    <label class="damage-option">
+                        <input type="checkbox" value="left-boxside" data-price="2000">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">Left Boxside</span>
+                    </label>
+                    
+                    <label class="damage-option">
+                        <input type="checkbox" value="right-boxside" data-price="2000">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">Right Boxside</span>
+                    </label>
+                    
+                    <label class="damage-option">
+                        <input type="checkbox" value="tailgate" data-price="1400">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">Tailgate</span>
+                    </label>
+                </div>
+            </div>
+            </div>
+
+            <div class="estimate-sidebar">
+                <div class="estimate-result" id="estimateResult" style="display: none;">
+                    <h2>📋 Damage Summary</h2>
+                    <div class="selected-damage" id="selectedDamage"></div>
+                    <div class="total-estimate">
+                        <h3>Total Estimated Cost:</h3>
+                        <div class="price" id="totalPrice">$0</div>
+                    </div>
+                    <button class="reset-btn" onclick="resetEstimate()">Start New Estimate</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
